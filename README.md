@@ -4,6 +4,9 @@ Dark, photo-forward, chapter-based portfolio (no infinite scroll) with a self-ho
 Everything is rendered from `data/profile.json`. Edit that file, nothing else, to change content.
 
 ## Deploy
+**Netlify:** import the repo; `netlify.toml` sets build `node build.mjs`, publish `dist`, and serves the chat function at `/api/chat`. No dashboard settings needed beyond env vars.
+**Vercel:** `vercel.json` does the same.
+
 1. Replace the contents of your `smridhi-portfolio` repo with these files, push, import the repo in Vercel.
    Build settings are already in `vercel.json` (`node build.mjs` to `dist/`).
 2. Set `site` in `data/profile.json` to your real domain (currently https://www.beyondsystems.xyz).
