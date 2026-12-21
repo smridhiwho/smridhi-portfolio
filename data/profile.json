@@ -1,0 +1,377 @@
+{
+  "site": "https://www.beyondsystems.xyz",
+  "name": "Smridhi Gupta",
+  "headline": "AI systems engineer: production LLM platforms, GPU kernels, AI security.",
+  "location": "Pune, India",
+  "current": "Technology Analyst II at Citibank",
+  "summary": "I build the systems that put machine learning to work: agentic platforms, MCP tooling, LLM evaluation infrastructure and low-latency inference. I started in research (six published papers, a Research Excellence Award from the Education Minister of Delhi) and now ship AI to thousands of daily users in a bank. I also write CUDA kernels to understand where the time goes, and I run two engineering communities in Pune.",
+  "open_to": [
+    "AI engineering",
+    "GPU and kernel engineering",
+    "Software engineering (backend, distributed systems)",
+    "AI security engineering",
+    "Developer relations for AI infrastructure",
+    "Conference speaking and research collaboration"
+  ],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/smridhigupta",
+    "github": "https://github.com/smridhiwho",
+    "instagram": "https://instagram.com/thehalfstackgirl",
+    "youtube": "https://youtube.com/@Thehalfstackgirl",
+    "researchgate": "https://www.researchgate.net/scientific-contributions/Smridhi-Gupta-2240281314"
+  },
+  "stats": [
+    {
+      "value": "2,500+",
+      "label": "daily users on an internal MCP server"
+    },
+    {
+      "value": "40%",
+      "label": "less manual triage with the FIX-AI platform"
+    },
+    {
+      "value": "1M+",
+      "label": "daily financial events through a FIX analyzer"
+    },
+    {
+      "value": "6",
+      "label": "published research papers"
+    }
+  ],
+  "fit": [
+    {
+      "role": "GPU and kernel engineering",
+      "evidence": "opti-kernel-suite: a from-scratch CUDA GEMM taken through four profiler-driven stages (naive, coalesced, tiled shared memory, register blocked), each documented with the bottleneck it fixes and the Nsight Compute metric that confirms it. Spoke at gRPConf India 2026 at Google Bengaluru on inference engineering with gRPC: streaming token generation, deadlines, backpressure, flow control.",
+      "proof": "https://github.com/smridhiwho/opti-kernel-suite"
+    },
+    {
+      "role": "AI engineering",
+      "evidence": "Production agentic platforms and a multi-agent financial research platform at Citibank; prompt and model evaluation harness with regression and recall pipelines for safe rollout; Java MCP tooling with structured entity extraction for tool-using agents; six papers on transformers and deep learning.",
+      "proof": "#work"
+    },
+    {
+      "role": "Software engineering",
+      "evidence": "Backend and distributed systems in Java, Python, TypeScript and Go: Kafka, FastAPI, Spring, high-throughput batch and caching pipelines, a FIX protocol analyzer processing over a million events a day. Promoted to Analyst II within the first year.",
+      "proof": "#work"
+    },
+    {
+      "role": "AI security engineering",
+      "evidence": "AI security screening platform with automated restricted-entity checks and escalation workflows; PromptShield, a prompt injection detector (91% accuracy without fine-tuning); talk on why LLM security is not traditional security; organizer of AI Security Pune; led the session at Pune's first AI-SEC meetup (5 Dec 2026) on an MCP-powered agent that investigates phishing domains.",
+      "proof": "https://github.com/smridhiwho/PromptShield"
+    }
+  ],
+  "experience": [
+    {
+      "org": "Citibank",
+      "title": "Technology Analyst II (promoted from Analyst I)",
+      "when": "Jul 2024 to present",
+      "where": "Pune, India",
+      "points": [
+        "AI security screening platform: automated restricted-entity checks and escalation workflows for internal compliance.",
+        "MCP server with Java tools for 2,500+ daily users; structured entity extraction (ticker, ISIN, Bloomberg code) for tool-using AI workflows.",
+        "Prompt and model evaluation harness: regression and recall pipelines that make AI rollouts safe to ship.",
+        "FIX-AI platform: agentic workflows with guardrails for 1,100+ employees, cutting manual triage time by 40%.",
+        "Stylus: multi-agent financial research platform.",
+        "FIX protocol analyzer handling over a million daily events; high-throughput batch and caching pipelines for large list-check scans."
+      ]
+    },
+    {
+      "org": "AI Institute of South Carolina",
+      "title": "ML Research Intern (remote)",
+      "when": "Jan 2024 to Jul 2024",
+      "where": "Columbia, USA",
+      "points": [
+        "Built reproducible ML pipelines for benchmarking and system evaluation of research models.",
+        "Contributed to evaluation methodology across multiple research systems."
+      ]
+    },
+    {
+      "org": "IGDTUW",
+      "title": "ML Research Intern",
+      "when": "Mar 2022 to Jul 2024",
+      "where": "Delhi, India",
+      "points": [
+        "Transformer-based medical AI reaching 94.3% accuracy on lung cancer CT classification.",
+        "Published papers recognised with the Delhi Education Minister's Research Excellence Award and a 50,000 rupee grant."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "opti-kernel-suite",
+      "tag": "CUDA",
+      "url": "https://github.com/smridhiwho/opti-kernel-suite",
+      "text": "A from-scratch single-precision GEMM kernel taken through four stages. Each fixes one profiler-identified bottleneck in the stage before it and documents the next one it exposes. The point is the reasoning, which transfers to attention kernels and convolutions."
+    },
+    {
+      "name": "PromptShield",
+      "tag": "AI security",
+      "url": "https://github.com/smridhiwho/PromptShield",
+      "text": "Prompt injection detection: instruction override, prompt exfiltration, jailbreaks, delimiter manipulation, multi-stage attacks, unicode obfuscation. 91% accuracy through prompt engineering alone, with confidence scores, reasoning and a history dashboard."
+    },
+    {
+      "name": "open-india-law-mcp",
+      "tag": "MCP",
+      "url": "https://github.com/smridhiwho/india-law-mcp",
+      "text": "An MCP server giving any agent attributed, read-only access to 12.8M+ Indian court judgments and 1.1M+ legislation provisions. Queries DuckDB against Hugging Face parquet files instead of downloading the corpus, introspects schemas at call time, and ships licence attribution inside every response."
+    },
+    {
+      "name": "llm-inner-thoughts",
+      "tag": "Visualisation",
+      "url": "https://github.com/smridhiwho/llm-inner-thoughts",
+      "text": "A canvas simulation of what happens before an LLM answers: context stream, contradictions, uncertainty, attention heads you can drag, hallucination risk."
+    }
+  ],
+  "papers": [
+    {
+      "year": 2024,
+      "venue": "IEEE CONECCT 2024",
+      "title": "Transforming Lung Cancer Diagnosis with Twin Vision Transformers",
+      "text": "TwinViT for CT classification into NSCLC subtypes: 94.3% accuracy, 94.49% precision.",
+      "url": "https://doi.org/10.1109/CONECCT62155.2024.10677157"
+    },
+    {
+      "year": 2024,
+      "venue": "Systematic review, Jul 2024",
+      "title": "Prospect of LLMs and NLP for Lung Cancer Diagnosis: A Systematic Review",
+      "text": "Review of LLMs and NLP in lung cancer diagnosis workflows.",
+      "url": "https://www.researchgate.net/scientific-contributions/Smridhi-Gupta-2240281314"
+    },
+    {
+      "year": 2024,
+      "venue": "Conference paper, Apr 2024",
+      "title": "Enhanced Efficiency in Lung Cancer Classification via Deep Learning Ensembles",
+      "text": "Ensembles that beat single-model baselines on CT datasets.",
+      "url": "https://www.researchgate.net/scientific-contributions/Smridhi-Gupta-2240281314"
+    },
+    {
+      "year": 2023,
+      "venue": "Conference paper, 2023",
+      "title": "Fine-Tuned Framework With Transfer Learning for Pulmonary Nodule Detection",
+      "text": "Fine-tuning pretrained CNNs with multiple variants and colour spaces.",
+      "url": "https://www.researchgate.net/scientific-contributions/Smridhi-Gupta-2240281314"
+    },
+    {
+      "year": 2023,
+      "venue": "Conference paper, Mar 2023",
+      "title": "Pulmonary Nodules Binary Classification using CNN and LSTM",
+      "text": "CNN plus LSTM hybrid on LIDC-IDRI and LUNA16: 86.89% accuracy.",
+      "url": "https://www.researchgate.net/scientific-contributions/Smridhi-Gupta-2240281314"
+    },
+    {
+      "year": 2022,
+      "venue": "Conference paper, Dec 2022",
+      "title": "Binary Classification of Pulmonary Nodules using LSTM",
+      "text": "LSTM classification for early detection. Cited 4 times.",
+      "url": "https://www.researchgate.net/scientific-contributions/Smridhi-Gupta-2240281314"
+    }
+  ],
+  "talks": [
+    {
+      "title": "Inference Engineering with gRPC: Building Low-Latency AI Systems That Scale",
+      "where": "gRPConf India 2026, Google Bengaluru, 18 Nov 2026",
+      "text": "Getting a model to answer is half the problem; how efficiently the answer travels through the system matters just as much. REST vs gRPC for inference, streaming RPCs for token generation, deadlines, cancellation, backpressure.",
+      "url": "https://lnkd.in/gVtuQRqD",
+      "link": "Talk details"
+    },
+    {
+      "title": "Can AI Investigate a Phishing Domain? Inside an MCP-Powered Security Agent",
+      "where": "AI-SEC Community, Pune's first meetup, 5 Dec 2026",
+      "text": "Hands-on walkthrough of an MCP-powered agent that investigates suspicious domains, gathers threat intelligence and correlates evidence. Co-organised with the AI-SEC Community team.",
+      "url": "https://lnkd.in/daEFrtDn",
+      "link": "Interactive walkthrough"
+    },
+    {
+      "title": "Rethinking JS Testing with AI",
+      "where": "JS Pune Meetup, Globant, Feb 2026",
+      "text": "AI-augmented testing workflows for JavaScript engineers. 120+ attendees."
+    },
+    {
+      "title": "LLM Security is not Traditional Security",
+      "where": "AI + Security Meetup, Bengaluru, 2024",
+      "text": "Why semantic threats need a different mental model. \"You can't write a regex that catches all prompt injections.\""
+    },
+    {
+      "title": "Integrating Agents into Existing Ecosystems",
+      "where": "Developer workshop",
+      "text": "Plugging agentic AI into live production systems without breaking them."
+    },
+    {
+      "title": "SheBuilds Buildathon",
+      "where": "Lovable, Women's Day, Pune 2025",
+      "text": "Organized a buildathon across tech and non-tech women: web apps for NGOs and tools for neurodivergent users."
+    }
+  ],
+  "community": [
+    "Hosted Pune's first AI-SEC meetup, 5 Dec 2026",
+    "Organizer, Pune JavaScript community",
+    "Organizer, AI Security Pune community",
+    "Mentor, Intel x Digital India AI4Youth (guided grade 9 to 12 students through hands-on ML)",
+    "Technical Head, IEEE IGDTUW: led 15+ events with 250+ participants"
+  ],
+  "awards": [
+    "Research Excellence Award and 50,000 rupee grant, presented by the Education Minister of Delhi",
+    "Citi RedCarpet award for engineering ownership and delivery impact",
+    "Top 15 of 3,000+ teams, Mercedes-Benz TechSign Challenge",
+    "Promoted to Analyst II within the first year at Citibank"
+  ],
+  "content": {
+    "brand": "The Half-Stack Girl",
+    "handle": "@thehalfstackgirl",
+    "text": "A tech content brand on Instagram, YouTube and LinkedIn about AI, cybersecurity and developer topics. Short, hook-driven explainers on things like scaling laws, inference costs and real security incidents, with independent verification and a technical root cause instead of a headline.",
+    "reach": "Instagram audience of 20.5K as of July 2026, grown from 8.4K in about a year.",
+    "channels": [
+      {
+        "name": "Instagram",
+        "url": "https://instagram.com/thehalfstackgirl"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://youtube.com/@Thehalfstackgirl"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/smridhigupta"
+      }
+    ],
+    "why_it_matters": "Explaining hard systems clearly to a large audience is the same skill as writing good design docs, running incident reviews and teaching a team."
+  },
+  "skills": {
+    "Languages": [
+      "Python",
+      "Java",
+      "TypeScript",
+      "JavaScript",
+      "C++",
+      "CUDA",
+      "Go",
+      "SQL"
+    ],
+    "AI and LLM": [
+      "LLM integration",
+      "Agentic workflows",
+      "MCP tooling",
+      "Model evaluation",
+      "Guardrails",
+      "Prompt engineering",
+      "Transformers",
+      "Inference engineering"
+    ],
+    "Systems": [
+      "Microservices",
+      "Kafka",
+      "gRPC",
+      "FastAPI",
+      "Spring",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "GCP"
+    ],
+    "Data and observability": [
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "DuckDB",
+      "Logging",
+      "Monitoring",
+      "Performance debugging"
+    ],
+    "Security": [
+      "Prompt injection defence",
+      "AI threat modelling",
+      "Phishing and domain analysis"
+    ]
+  },
+  "gallery": [
+    {
+      "id": "grpc",
+      "src": "assets/grpc.jpg",
+      "w": 1396,
+      "h": 1040,
+      "caption": "gRPConf India 2026, Google Bengaluru, 18 Nov 2026",
+      "alt": "Smridhi Gupta at the podium during her talk on inference engineering with gRPC at the Google office in Bengaluru"
+    },
+    {
+      "id": "grpc-room",
+      "src": "assets/grpc-room.jpg",
+      "w": 1600,
+      "h": 1062,
+      "caption": "Inference Engineering with gRPC, to a full room",
+      "alt": "Smridhi Gupta presenting to a full audience at gRPConf India 2026 at the Google office in Bengaluru"
+    },
+    {
+      "id": "aisec",
+      "src": "assets/aisec.jpg",
+      "w": 950,
+      "h": 1040,
+      "caption": "AI-SEC Pune, first meetup, 5 Dec 2026",
+      "alt": "Smridhi Gupta presenting a slide titled Can AI investigate a phishing domain at the AI-SEC Community meetup in Pune"
+    },
+    {
+      "id": "globant",
+      "src": "assets/globant.jpg",
+      "w": 900,
+      "h": 1200,
+      "caption": "Globant Pune, Rethinking JS Testing with AI",
+      "alt": "Smridhi Gupta presenting a slide on how we test software to a room at Globant Pune"
+    },
+    {
+      "id": "jspune",
+      "src": "assets/jspune.jpg",
+      "w": 640,
+      "h": 800,
+      "caption": "JS Pune Meetup, 28 Feb 2026",
+      "alt": "Event poster for the JS Pune meetup Rethinking JS Testing with AI with Smridhi Gupta, Tech Analyst at Citibank"
+    },
+    {
+      "id": "bengaluru",
+      "src": "assets/bengaluru.jpg",
+      "w": 800,
+      "h": 709,
+      "caption": "AI + Security Meetup, Bengaluru, 2024",
+      "alt": "Smridhi Gupta speaking in front of a slide titled LLM Security is not Traditional Security"
+    },
+    {
+      "id": "workshop",
+      "src": "assets/workshop.jpg",
+      "w": 900,
+      "h": 532,
+      "caption": "Agentic AI developer workshop",
+      "alt": "Smridhi Gupta drawing an agent integration flow on a whiteboard during a developer workshop"
+    },
+    {
+      "id": "ai4youth",
+      "src": "assets/ai4youth.jpg",
+      "w": 663,
+      "h": 440,
+      "caption": "Mentoring with Intel x Digital India AI4Youth",
+      "alt": "Students working on laptops at the YUVAi rapid modelling workshop"
+    },
+    {
+      "id": "redcarpet",
+      "src": "assets/redcarpet.jpg",
+      "w": 800,
+      "h": 463,
+      "caption": "Citi RedCarpet award",
+      "alt": "Smridhi Gupta holding the Citi RedCarpet award on a red carpet stage"
+    },
+    {
+      "id": "award",
+      "src": "assets/award.jpg",
+      "w": 755,
+      "h": 800,
+      "caption": "Research Excellence Award, IGDTUW Foundation Day",
+      "alt": "Award ceremony at IGDTUW Foundation Day where Smridhi received the Research Excellence Award"
+    },
+    {
+      "id": "shebuilds",
+      "src": "assets/shebuilds.jpg",
+      "w": 897,
+      "h": 829,
+      "caption": "SheBuilds, Women's Day, Pune",
+      "alt": "Smridhi with women builders at the SheBuilds buildathon in Pune"
+    }
+  ],
+  "tagline": "I ship production AI, tune GPU kernels, and secure LLM systems."
+}
