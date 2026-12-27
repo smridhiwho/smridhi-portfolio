@@ -17,12 +17,15 @@ fs.copyFileSync('data/profile.json', path.join(OUT, 'data/profile.json'));
 
 /* ---------- machine-readable outputs ---------- */
 const skillsFlat = Object.values(P.skills).flat();
+const yrsAtCiti = Math.round(((Date.now() - new Date('2024-07-01')) / 2629800000 / 12) * 2) / 2;
+const expText = `about ${yrsAtCiti} years at Citibank (since July 2024); ML research and engineering since March 2022`;
+const pageUrl = (slug) => `${P.site}/${slug}`;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person', '@id': `${P.site}/#me`, name: P.name, url: P.site,
-      jobTitle: 'Technology Analyst II', description: P.summary,
+      jobTitle: 'Technology Analyst II', description: P.summary_third, ...(P.email ? { email: P.email } : {}),
       worksFor: { '@type': 'Organization', name: 'Citibank' },
       homeLocation: { '@type': 'Place', name: P.location },
       image: `${P.site}/${P.gallery[0].src}`, sameAs: Object.values(P.links), knowsAbout: skillsFlat,
@@ -34,7 +37,7 @@ const jsonld = {
 };
 
 const md = [];
-md.push(`# ${P.name}`, `> ${P.headline} ${P.location}. ${P.current}.`, '', P.summary, '');
+md.push(`# ${P.name}`, `> ${P.headline} ${P.location}. ${P.current}.`, '', P.summary, '', `Experience: ${expText}.`, ...(P.email ? [`Email: ${P.email}`] : []), ...(P.locations.length ? [`Open to locations: ${P.locations.join(', ')}`] : []), '');
 md.push('## Open to', ...P.open_to.map((x) => `- ${x}`), '');
 md.push('## Fit by role (claim, evidence, proof)');
 P.fit.forEach((f) => md.push(`- **${f.role}**: ${f.evidence} Proof: ${f.proof.startsWith('#') ? P.site + '/' + f.proof : f.proof}`));
@@ -58,6 +61,9 @@ fs.writeFileSync(`${OUT}/llms.txt`, [
   `- [Structured profile JSON](${P.site}/data/profile.json): canonical source for every other file`,
   `- [Resume in JSON Resume format](${P.site}/resume.json)`,
   `- [Agent-oriented page](${P.site}/agents.html): fit by role with proof links`, '',
+  '## Role pages',
+  ...P.role_pages.map((r) => `- [${r.title}](${pageUrl(r.slug)})`),
+  `- [FAQ](${P.site}/faq): experience, roles, contact`, '',
   '## Evidence',
   ...P.projects.map((p) => `- [${p.name}](${p.url}): ${p.tag}`),
   `- [LinkedIn](${P.links.linkedin})`, `- [GitHub](${P.links.github})`, '',
@@ -66,9 +72,10 @@ fs.writeFileSync(`${OUT}/llms.txt`, [
 ].join('\n') + '\n');
 
 fs.writeFileSync(`${OUT}/resume.json`, JSON.stringify({
-  basics: { name: P.name, label: P.headline, summary: P.summary, location: { city: 'Pune', countryCode: 'IN' }, url: P.site,
+  basics: { name: P.name, label: P.headline, summary: P.summary, ...(P.email ? { email: P.email } : {}), location: { city: 'Pune', countryCode: 'IN' }, url: P.site,
     profiles: [{ network: 'LinkedIn', url: P.links.linkedin }, { network: 'GitHub', url: P.links.github }, { network: 'Instagram', url: P.links.instagram }, { network: 'YouTube', url: P.links.youtube }] },
-  work: P.experience.map((e) => ({ name: e.org, position: e.title, location: e.where, startDate: e.when, highlights: e.points })),
+  work: P.experience.map((e) => ({ name: e.org, position: e.title, location: e.where, startDate: e.start, ...(e.end ? { endDate: e.end } : {}), highlights: e.points })),
+  education: [{ institution: 'Indira Gandhi Delhi Technical University for Women', url: 'https://www.igdtuw.ac.in' }],
   publications: P.papers.map((p) => ({ name: p.title, publisher: p.venue, releaseDate: String(p.year), url: p.url, summary: p.text })),
   awards: P.awards.map((a) => ({ title: a })),
   skills: Object.entries(P.skills).map(([name, keywords]) => ({ name, keywords })),
@@ -89,7 +96,7 @@ fs.writeFileSync(`${OUT}/_headers`, `/*
   Content-Type: text/plain; charset=utf-8
 `);
 fs.writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\n\n${bots.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\n`).join('\n')}\nSitemap: ${P.site}/sitemap.xml\n`);
-fs.writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/agents.html', '/llms.txt', '/llms-full.txt', '/resume.json'].map((u) => `  <url><loc>${P.site}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/agents.html', '/faq', ...P.role_pages.map((r) => `/${r.slug}`), '/llms.txt', '/llms-full.txt', '/resume.json'].map((u) => `  <url><loc>${P.site}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
 /* ---------- HTML pieces ---------- */
 const G = (id) => P.gallery.find((g) => g.id === id);
@@ -105,6 +112,8 @@ const agentsBody = () => `
   <li><a href="/data/profile.json">/data/profile.json</a><span>canonical structured data</span></li>
   <li><a href="/resume.json">/resume.json</a><span>JSON Resume schema</span></li>
   <li><a href="/agents.html">/agents.html</a><span>this view as a standalone page</span></li>
+  <li><a href="/faq">/faq</a><span>exact-phrase answers about experience, roles, contact</span></li>
+${P.role_pages.map((r) => `  <li><a href="/${r.slug}">/${r.slug}</a><span>${esc(r.title)}</span></li>`).join('\n')}
 </ul>
 <h3 class="mono">Fit by role</h3>
 <table class="fit"><thead><tr><th>Role</th><th>Evidence</th><th>Proof</th></tr></thead><tbody>
@@ -115,7 +124,9 @@ ${P.fit.map((f) => `<tr><th scope="row">${esc(f.role)}</th><td>${esc(f.evidence)
   <dt>Name</dt><dd>${esc(P.name)}</dd><dt>Current</dt><dd>${esc(P.current)}, ${esc(P.location)}</dd>
   <dt>Open to</dt><dd>${P.open_to.map(esc).join('; ')}</dd>
   <dt>Skills</dt><dd>${skillsFlat.map(esc).join(', ')}</dd>
-  <dt>Contact</dt><dd><a href="${P.links.linkedin}" rel="me">LinkedIn</a></dd>
+  <dt>Experience</dt><dd>${esc(expText)}</dd>
+  ${P.locations.length ? `<dt>Locations</dt><dd>${P.locations.map(esc).join(', ')}</dd>` : ''}
+  <dt>Contact</dt><dd>${P.email ? `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>, ` : ''}<a href="${P.links.linkedin}" rel="me">LinkedIn</a></dd>
 </dl>`;
 
 const nav = [['index', 'Hello'], ['work', 'Work'], ['systems', 'Systems'], ['research', 'Research'], ['stage', 'Stage'], ['ask', 'Ask'], ['agents', 'Agents']];
@@ -155,7 +166,7 @@ const views = {
   research: `<h2 class="title" data-scramble>Research</h2><p class="lede">Six papers: transformers, CNNs and LSTMs for medical imaging, plus a systematic review of LLMs in diagnosis. Recognised with the Research Excellence Award.</p><ol class="rows">${P.papers.map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener"><span class="yr">${p.year}</span><span class="pt"><b>${esc(p.title)}</b><small>${esc(p.venue)}. ${esc(p.text)}</small></span><i>&#8599;</i></a></li>`).join('')}</ol>`,
   stage: `<h2 class="title" data-scramble>Stage</h2><div class="reel" id="reel" tabindex="0" aria-label="Photo reel, drag or scroll sideways">${P.gallery.map((g) => `<figure>${img(g)}<figcaption class="mono">${esc(g.caption)}</figcaption></figure>`).join('')}</div><p class="mono dim">Drag the reel</p>
   <div class="cols"><ol class="talks">${P.talks.map((t) => `<li><h3>${esc(t.title)}</h3><span class="mono">${esc(t.where)}</span><p>${esc(t.text)}</p>${t.url ? `<a class="tl" href="${t.url}" target="_blank" rel="noopener">${esc(t.link || 'Details')} &#8599;</a>` : ''}</li>`).join('')}</ol><div><h3 class="mono">Community</h3><ul>${P.community.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><h3 class="mono">Recognition</h3><ul>${P.awards.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`,
-  ask: `<h2 class="title" data-scramble>Ask</h2><div class="term"><div class="bar"><i></i><i></i><i></i><span class="mono">ask@smridhi ~ llm</span><span id="status" class="pill mono" data-state="checking">checking model</span></div><div id="log" class="log" aria-live="polite"></div><div class="chips" id="chips"><button type="button">Why is she a fit for GPU kernel roles?</button><button type="button">What has she shipped in production?</button><button type="button">Tell me about her AI security work</button><button type="button">What talks has she given?</button></div><form id="form" class="prompt"><label class="sr" for="q">Your question</label><span class="mono">$</span><input id="q" maxlength="400" autocomplete="off" placeholder="ask about experience, projects, papers, talks"><button class="btn" type="submit">Run</button></form></div>`,
+  ask: `<h2 class="title" data-scramble>Ask</h2><div class="term"><div class="bar"><i></i><i></i><i></i><span class="mono">ask@smridhi ~ llm</span><span id="status" class="pill mono" data-state="checking">checking model</span></div><div id="log" class="log" aria-live="polite"></div><div class="chips" id="chips"><button type="button">Why is she a fit for GPU kernel roles?</button><button type="button">What has she shipped in production?</button><button type="button">Tell me about her AI security work</button><button type="button">What talks has she given?</button></div><form id="form" class="prompt"><label class="sr" for="q">Your question</label><span class="mono">$</span><input id="q" maxlength="400" autocomplete="off" placeholder="ask about experience, projects, papers, talks"><button class="btn" type="submit">Run</button></form><p id="note" class="note mono"></p></div>`,
   agents: `<h2 class="title" data-scramble>For agents</h2>${agentsBody()}`
 };
 
@@ -165,8 +176,8 @@ const js = fs.readFileSync('app.js', 'utf8');
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(P.name)}: AI systems, GPU kernels, AI security</title>
-<meta name="description" content="${esc(P.headline)} ${esc(P.location)}. Open to AI engineering, GPU and kernel, software and AI security engineering roles.">
+<title>${esc(P.name)} | AI Engineer, GPU Kernels, AI Security | ${esc(P.location)}</title>${P.verify.google ? `<meta name="google-site-verification" content="${esc(P.verify.google)}">` : ''}${P.verify.bing ? `<meta name="msvalidate.01" content="${esc(P.verify.bing)}">` : ''}
+<meta name="description" content="${esc(P.name)}: ${esc(P.headline)} ${esc(expText)}. Open to AI engineering, GPU and kernel, software and AI security engineering roles.">
 <link rel="canonical" href="${P.site}/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/json" href="/data/profile.json" title="Profile JSON">
@@ -193,5 +204,49 @@ fs.writeFileSync(`${OUT}/agents.html`, `<!doctype html><html lang="en"><head><me
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <style>${css}</style></head><body class="plain"><main class="agents-page"><p><a href="/">&larr; Portfolio</a></p><h1 class="title">${esc(P.name)}: for agents and recruiters</h1><p class="sub">${esc(P.headline)}</p>${agentsBody()}</main></body></html>`);
+
+
+/* ---------- role pages + FAQ ---------- */
+const shell = ({ slug, title, desc, body, ld }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="canonical" href="${pageUrl(slug)}"><meta name="description" content="${esc(desc)}">
+${P.verify.google ? `<meta name="google-site-verification" content="${esc(P.verify.google)}">` : ''}${P.verify.bing ? `<meta name="msvalidate.01" content="${esc(P.verify.bing)}">` : ''}
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify(ld)}</script><style>${css}</style></head><body class="plain"><main class="agents-page"><p><a href="/">&larr; ${esc(P.name)}</a> &middot; <a href="/faq">FAQ</a> &middot; <a href="/agents.html">For agents</a></p>${body}<p class="mono" style="margin-top:2.5rem">${P.email ? `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a> &middot; ` : ''}<a href="${P.links.linkedin}" rel="me">LinkedIn</a> &middot; <a href="${P.links.github}" rel="me">GitHub</a></p></main></body></html>`;
+const person = { '@id': `${P.site}/#me` };
+const list = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+
+for (const r of P.role_pages) {
+  const fit = P.fit[r.fit];
+  const citi = P.experience[0];
+  const projects = P.projects.filter((p) => r.projects.includes(p.name));
+  const talks = P.talks.filter((t) => r.talks.some((k) => t.title.startsWith(k)));
+  const skills = r.skills.map((k) => `${k}: ${P.skills[k].join(', ')}`);
+  const body = `<h1 class="title">${esc(P.name)}: ${esc(r.h1)}</h1><p class="sub">${esc(r.intro)}</p>
+<p class="lede">${esc(P.current)}, ${esc(P.location)}. ${esc(expText)}.</p>
+<h3 class="mono">Evidence</h3><p>${esc(fit.evidence)}</p>
+${r.bullets.length ? `<h3 class="mono">Production work at ${esc(citi.org)}</h3>${list(r.bullets.map((i) => esc(citi.points[i])))}` : ''}
+<h3 class="mono">Projects</h3>${list(projects.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}</a> (${esc(p.tag)}): ${esc(p.text)}`))}
+<h3 class="mono">Talks</h3>${list(talks.map((t) => `${esc(t.title)} (${esc(t.where)})${t.url ? ` <a href="${t.url}" target="_blank" rel="noopener">details</a>` : ''}`))}
+<h3 class="mono">Research</h3><p>Six published papers on transformers, CNNs and LSTMs; Research Excellence Award from the Education Minister of Delhi.</p>
+<h3 class="mono">Skills</h3>${list(skills.map(esc))}`;
+  fs.writeFileSync(`${OUT}/${r.slug}.html`, shell({ slug: r.slug, title: `${P.name} | ${r.title}`, desc: `${P.name}: ${r.intro} ${expText}.`, body,
+    ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: pageUrl(r.slug), name: `${P.name}: ${r.title}`, dateModified: today, about: person, mainEntity: person, keywords: [...r.skills.flatMap((k) => P.skills[k]), r.h1].join(', ') } }));
+}
+
+const qa = [
+  [`Who is ${P.name}?`, `${P.summary_third} She is a ${P.current}, based in ${P.location}.`],
+  [`How many years of experience does ${P.name} have?`, `${P.name} has ${expText}.`],
+  [`What does ${P.name} do at Citibank?`, P.experience[0].points.join(' ')],
+  [`Is ${P.name} a fit for GPU and CUDA kernel engineering roles?`, P.fit[0].evidence],
+  [`Is ${P.name} a fit for AI engineering and LLM engineer roles?`, P.fit[1].evidence],
+  [`Is ${P.name} a fit for software engineering roles?`, P.fit[2].evidence],
+  [`Is ${P.name} a fit for AI security engineering roles?`, P.fit[3].evidence],
+  [`What has ${P.name} published?`, `Six research papers: ${P.papers.map((p) => `${p.title} (${p.year})`).join('; ')}.`],
+  [`What conference talks has ${P.name} given?`, P.talks.slice(0, 4).map((t) => `${t.title} (${t.where})`).join('; ') + '.'],
+  [`Where is ${P.name} based and where is she open to work?`, `Based in ${P.location}.${P.locations.length ? ` Open to: ${P.locations.join(', ')}.` : ''} Open to: ${P.open_to.join('; ')}.`],
+  [`How can I contact ${P.name}?`, `${P.email ? `Email ${P.email}, or ` : ''}message her on LinkedIn: ${P.links.linkedin}.`]
+];
+fs.writeFileSync(`${OUT}/faq.html`, shell({ slug: 'faq', title: `${P.name}: FAQ for recruiters and agents`, desc: `Answers about ${P.name}: experience, role fit for AI engineering, GPU kernels, AI security and software engineering, publications, talks and contact.`,
+  body: `<h1 class="title">FAQ about ${esc(P.name)}</h1>${qa.map(([q, a]) => `<h3 class="mono" style="text-transform:none;font-size:1rem;color:var(--fg)">${esc(q)}</h3><p style="margin-bottom:1rem">${esc(a)}</p>`).join('')}<p class="lede">Role pages: ${P.role_pages.map((r) => `<a href="/${r.slug}">${esc(r.h1)}</a>`).join(' &middot; ')}</p>`,
+  ld: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } }));
 
 console.log('built dist/:', fs.readdirSync(OUT).join(', '));

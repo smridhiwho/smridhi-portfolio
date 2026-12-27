@@ -1,12 +1,12 @@
 {
-  "site": "https://www.beyondsystems.xyz",
+  "site": "https://smridhi.netlify.app",
   "name": "Smridhi Gupta",
   "headline": "AI systems engineer: production LLM platforms, GPU kernels, AI security.",
   "location": "Pune, India",
   "current": "Technology Analyst II at Citibank",
   "summary": "I build the systems that put machine learning to work: agentic platforms, MCP tooling, LLM evaluation infrastructure and low-latency inference. I started in research (six published papers, a Research Excellence Award from the Education Minister of Delhi) and now ship AI to thousands of daily users in a bank. I also write CUDA kernels to understand where the time goes, and I run two engineering communities in Pune.",
   "open_to": [
-    "AI engineering",
+    "AI engineering (LLM, agents, MCP, evaluation)",
     "GPU and kernel engineering",
     "Software engineering (backend, distributed systems)",
     "AI security engineering",
@@ -68,12 +68,14 @@
       "where": "Pune, India",
       "points": [
         "AI security screening platform: automated restricted-entity checks and escalation workflows for internal compliance.",
-        "MCP server with Java tools for 2,500+ daily users; structured entity extraction (ticker, ISIN, Bloomberg code) for tool-using AI workflows.",
+        "MCP server with Java tools for 2,500+ daily users at 99.9% uptime; structured entity extraction (ticker, ISIN, Bloomberg code) for tool-using AI workflows.",
         "Prompt and model evaluation harness: regression and recall pipelines that make AI rollouts safe to ship.",
         "FIX-AI platform: agentic workflows with guardrails for 1,100+ employees, cutting manual triage time by 40%.",
         "Stylus: multi-agent financial research platform.",
         "FIX protocol analyzer handling over a million daily events; high-throughput batch and caching pipelines for large list-check scans."
-      ]
+      ],
+      "start": "2024-07",
+      "end": ""
     },
     {
       "org": "AI Institute of South Carolina",
@@ -83,7 +85,9 @@
       "points": [
         "Built reproducible ML pipelines for benchmarking and system evaluation of research models.",
         "Contributed to evaluation methodology across multiple research systems."
-      ]
+      ],
+      "start": "2024-01",
+      "end": "2024-07"
     },
     {
       "org": "IGDTUW",
@@ -93,7 +97,9 @@
       "points": [
         "Transformer-based medical AI reaching 94.3% accuracy on lung cancer CT classification.",
         "Published papers recognised with the Delhi Education Minister's Research Excellence Award and a 50,000 rupee grant."
-      ]
+      ],
+      "start": "2022-03",
+      "end": "2024-07"
     }
   ],
   "projects": [
@@ -219,7 +225,7 @@
     "brand": "The Half-Stack Girl",
     "handle": "@thehalfstackgirl",
     "text": "A tech content brand on Instagram, YouTube and LinkedIn about AI, cybersecurity and developer topics. Short, hook-driven explainers on things like scaling laws, inference costs and real security incidents, with independent verification and a technical root cause instead of a headline.",
-    "reach": "Instagram audience of 20.5K as of July 2026, grown from 8.4K in about a year.",
+    "reach": "Instagram audience of about 29K as of December 2026.",
     "channels": [
       {
         "name": "Instagram",
@@ -373,5 +379,107 @@
       "alt": "Smridhi with women builders at the SheBuilds buildathon in Pune"
     }
   ],
-  "tagline": "I ship production AI, tune GPU kernels, and secure LLM systems."
+  "tagline": "I ship production AI, tune GPU kernels, and secure LLM systems.",
+  "email": "",
+  "locations": [],
+  "verify": {
+    "google": "",
+    "bing": ""
+  },
+  "role_pages": [
+    {
+      "slug": "ai-engineer",
+      "title": "AI Engineer: LLM systems, agents, MCP, evaluation",
+      "h1": "AI engineering",
+      "fit": 1,
+      "bullets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "projects": [
+        "open-india-law-mcp",
+        "llm-inner-thoughts"
+      ],
+      "talks": [
+        "Inference",
+        "Can AI",
+        "Integrating"
+      ],
+      "skills": [
+        "AI and LLM",
+        "Languages"
+      ],
+      "intro": "Production LLM systems: agentic platforms, MCP tooling and the evaluation harness that makes AI rollouts safe to ship."
+    },
+    {
+      "slug": "gpu-kernels",
+      "title": "GPU and CUDA kernel engineering",
+      "h1": "GPU and kernels",
+      "fit": 0,
+      "bullets": [
+        5
+      ],
+      "projects": [
+        "opti-kernel-suite"
+      ],
+      "talks": [
+        "Inference"
+      ],
+      "skills": [
+        "Languages",
+        "Systems"
+      ],
+      "intro": "A from-scratch CUDA GEMM taken through four profiler-driven stages, plus a conference talk on low-latency inference serving."
+    },
+    {
+      "slug": "ai-security",
+      "title": "AI security engineering: prompt injection, LLM threat modelling",
+      "h1": "AI security",
+      "fit": 3,
+      "bullets": [
+        0
+      ],
+      "projects": [
+        "PromptShield",
+        "open-india-law-mcp"
+      ],
+      "talks": [
+        "Can AI",
+        "LLM Security"
+      ],
+      "skills": [
+        "Security",
+        "AI and LLM"
+      ],
+      "intro": "Security screening in production, a prompt injection detector, and community work through AI Security Pune and the AI-SEC Community."
+    },
+    {
+      "slug": "software-engineer",
+      "title": "Software engineer: backend and distributed systems",
+      "h1": "Software engineering",
+      "fit": 2,
+      "bullets": [
+        1,
+        5,
+        3
+      ],
+      "projects": [
+        "open-india-law-mcp",
+        "PromptShield"
+      ],
+      "talks": [
+        "Inference",
+        "Rethinking"
+      ],
+      "skills": [
+        "Languages",
+        "Systems",
+        "Data and observability"
+      ],
+      "intro": "Backend and distributed systems in Java, Python, TypeScript and Go: Kafka, FastAPI, Spring, and high-throughput pipelines in a bank."
+    }
+  ],
+  "summary_third": "Smridhi Gupta builds production AI systems: agentic platforms, MCP tooling, LLM evaluation infrastructure and low-latency inference. She started in research (six published papers, a Research Excellence Award from the Education Minister of Delhi) and now ships AI to thousands of daily users at Citibank. She also writes CUDA kernels to understand where the time goes, and organises two engineering communities in Pune."
 }

@@ -118,3 +118,5 @@ h3.mono{margin:1.5rem 0 .4rem}
  .dock{top:auto;right:50%;bottom:2.6rem;transform:translateX(50%);padding:.35rem}.dock ol{flex-direction:row;gap:.3rem}.dock a{width:2.5rem;height:2.5rem}.dock a::after,.dock a::before{display:none}.dock a:hover,.dock li:hover+li a,.dock li:has(+li:hover) a{transform:none}
  .hero-copy{max-width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.marquee span{font-size:.85rem}
 }
+
+.note{padding:0 1rem .8rem;margin:0;text-transform:none;letter-spacing:0}

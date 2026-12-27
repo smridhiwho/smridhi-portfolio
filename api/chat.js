@@ -1,9 +1,9 @@
 // Vercel handler. Proxies to YOUR self-hosted OpenAI-compatible model, falls back to retrieval.
-import { BASE, MODEL, retrieve, isLive, cleanMessages, callModel, limited } from '../lib/chat-core.js';
+import { BASE, MODEL, HOST, retrieve, isLive, cleanMessages, callModel, limited } from '../lib/chat-core.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') { const live = await isLive(); return res.status(200).json({ live, model: live ? MODEL : null }); }
+  if (req.method === 'GET') { const live = await isLive(); return res.status(200).json({ live, model: live ? MODEL : null, host: live ? HOST : null }); }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   const ip = String(req.headers['x-forwarded-for'] || 'x').split(',')[0].trim();
   const clean = cleanMessages(req.body?.messages);

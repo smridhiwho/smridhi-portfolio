@@ -69,7 +69,7 @@ document.getElementById('stages').addEventListener('click',function(e){
 
 /* Ask: streams from /api/chat; falls back to local retrieval */
 var inited=false,profile=null,history=[];
-var log=document.getElementById('log'),form=document.getElementById('form'),q=document.getElementById('q'),status=document.getElementById('status');
+var log=document.getElementById('log'),form=document.getElementById('form'),q=document.getElementById('q'),status=document.getElementById('status'),note=document.getElementById('note');
 function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 function chunks(P){
   var c=[P.summary];
@@ -92,7 +92,7 @@ function retrieve(P,query){
 function initAsk(){
   if(inited)return; inited=true;
   fetch('/data/profile.json').then(function(r){return r.json()}).then(function(p){profile=p}).catch(function(){});
-  fetch('/api/chat').then(function(r){return r.json()}).then(function(s){status.dataset.state=s.live?'live':'offline';status.textContent=s.live?'live model: '+s.model:'retrieval mode'}).catch(function(){status.dataset.state='offline';status.textContent='retrieval mode'});
+  fetch('/api/chat').then(function(r){return r.json()}).then(function(s){status.dataset.state=s.live?'live':'offline';status.textContent=s.live?'live model: '+s.model:'retrieval mode';if(s.live&&s.host)note.textContent='Answers come from a language model hosted at '+s.host+'. Your question is sent there.'}).catch(function(){status.dataset.state='offline';status.textContent='retrieval mode'});
   add('a','Ask about her experience, projects, papers, talks or content. I only answer from what is on this site.');
 }
 document.getElementById('chips').addEventListener('click',function(e){if(e.target.tagName==='BUTTON'){q.value=e.target.textContent;form.requestSubmit()}});
